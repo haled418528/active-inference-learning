@@ -395,7 +395,7 @@ class TestAgentJax(unittest.TestCase):
         )
 
         # dummy history
-        action = agent.policies[np.random.randint(0, len(agent.policies))]
+        action = agent.policies.policy_arr[np.random.randint(0, agent.policies.num_policies)]
         observation = [np.random.randint(0, d, size=(1, 1)) for d in agent.num_obs]
         qs_hist = jtu.tree_map(lambda x: jnp.expand_dims(x, 0), agent.D)
 

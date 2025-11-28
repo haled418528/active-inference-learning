@@ -144,7 +144,7 @@ def expand_node(
     prune_penalty=512,
     gamma=1,
 ):
-    policies = agent.policies
+    policies = agent.policies.policy_arr
 
     node["policies"] = policies
     node["q_pi"] = q_pi[:, 0]
